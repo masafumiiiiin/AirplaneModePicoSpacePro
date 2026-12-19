@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-feature android:name="android.hardware.vulkan.version" android:required="true" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen.multitouch" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen.multitouch.distinct" android:required="false" />
+  <application android:appCategory="game" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="true" android:icon="@mipmap/app_icon" android:label="@string/app_name">
+    <meta-data android:name="unity.splash-mode" android:value="0" />
+    <meta-data android:name="unity.splash-enable" android:value="True" />
+    <meta-data android:name="unity.requested-visible-insets" android:value="" />
+    <meta-data android:name="unity.system-bars-behavior" android:value="ShowTransientBarsBySwipe" />
+    <meta-data android:name="unity.render-outside-safearea" android:value="True" />
+    <meta-data android:name="notch.config" android:value="portrait|landscape" />
+    <meta-data android:name="unity.auto-report-fully-drawn" android:value="true" />
+    <meta-data android:name="unity.strip-engine-code" android:value="true" />
+    <meta-data android:name="unity.run-without-focus" android:value="true" />
+    <meta-data android:name="unity.auto-set-game-state" android:value="true" />
+    <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density" android:exported="true" android:hardwareAccelerated="false" android:label="@string/app_name" android:launchMode="singleTask" android:name="com.unity3d.player.SpatialAdapterPlayerActivity" android:resizeableActivity="true" android:screenOrientation="landscape" android:theme="@style/Theme.Transparent">
+      <intent-filter>
+        <category android:name="android.intent.category.LAUNCHER" />
+        <action android:name="android.intent.action.MAIN" />
+      </intent-filter>
+      <meta-data android:name="pxr.spatial.MetaDataStart" android:value="0" />
+      <meta-data android:name="pico.spatial.windowcontainer.id" android:value="0" />
+      <meta-data android:name="pico.spatial.windowcontainer.style" android:value="2" />
+      <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="2500x2500x2500" />
+      <meta-data android:name="pico.spatial.windowcontainer.minsize" android:value="625x625x625" />
+      <meta-data android:name="pico.spatial.windowcontainer.maxsize" android:value="2500x2500x2500" />
+      <meta-data android:name="pico.spatial.windowcontainer.resizerestriction" android:value="1" />
+      <meta-data android:name="pxr.spatial.MetaDataEnd" android:value="0" />
+      <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+      <meta-data android:name="pico.spatial.windowcontainer.worldscaletype" android:value="2" />
+      <meta-data android:name="pico.spatial.windowcontainer.materialbackground" android:value="0" />
+      <meta-data android:name="pico.spatial.windowcontainer.volumebasepanel" android:value="1" />
+      <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="@string/FreeformWindowSize_maximize" />
+      <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="@string/FreeformWindowOrientation_landscape" />
+      <meta-data android:name="notch_support" android:value="true" />
+      <layout android:minHeight="300px" android:minWidth="400px" />
+    </activity>
+    <activity android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen" android:label="@string/app_name" android:name="com.spatialadapter.backend.SpatialAdapterSubActivity" android:theme="@style/Theme.Transparent" />
+    <meta-data android:name="pxr.sdk.generation" android:value="4" />
+    <meta-data android:name="pvr.sdk.version" android:value="Unity_Spatial_6.3.2" />
+  </application>
+</manifest>

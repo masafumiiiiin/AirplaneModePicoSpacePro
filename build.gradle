@@ -1,0 +1,58 @@
+plugins {
+    // If you are changing the Android Gradle Plugin version, make sure it is compatible with the Gradle version preinstalled with Unity
+    // See which Gradle version is preinstalled with Unity here https://docs.unity3d.com/Manual/android-gradle-overview.html
+    // See official Gradle and Android Gradle Plugin compatibility table here https://developer.android.com/studio/releases/gradle-plugin#updating-gradle
+    // To specify a custom Gradle version in Unity, go do "Preferences > External Tools", uncheck "Gradle Installed with Unity (recommended)" and specify a path to a custom Gradle version
+    id 'com.android.application' version '9.1.1' apply false
+    id 'com.android.library' version '9.1.1' apply false
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
+
+// Rebuild the Unity data archive from tracked local parts on a fresh checkout.
+// This task never downloads assets and does not need Python, Git LFS, or Unity.
+def flightParts = rootProject.layout.projectDirectory.dir('assetParts')
+def flightArchive = rootProject.layout.projectDirectory.file('unityLibrary/src/main/assets/bin/Data/data.unity3d')
+def restoreFlightAssets = tasks.register('restoreFlightAssets') {
+    inputs.dir(flightParts)
+    outputs.file(flightArchive)
+    doLast {
+        File d = flightParts.asFile
+        File archive = flightArchive.asFile
+        File temp = new File(archive.parentFile, archive.name + '.assembling')
+        def expected = new File(d, 'sha256.txt').getText('UTF-8').trim()
+        def parts = d.listFiles().findAll { it.name ==~ /data\.\d{3}\.part/ }.sort { it.name }
+        if (parts.size() != 36) throw new GradleException('Unity data parts missing')
+        def hash = java.security.MessageDigest.getInstance('SHA-256')
+        try {
+            archive.parentFile.mkdirs()
+            temp.withOutputStream { stream ->
+                byte[] buffer = new byte[1024 * 1024]
+                parts.each { part ->
+                    part.withInputStream { source ->
+                        int n
+                        while ((n = source.read(buffer)) != -1) {
+                            stream.write(buffer, 0, n)
+                            hash.update(buffer, 0, n)
+                        }
+                    }
+                }
+            }
+            if (temp.length() != 1202202429L || hash.digest().encodeHex().toString() != expected) {
+                throw new GradleException('Unity data integrity check failed')
+            }
+            java.nio.file.Files.move(temp.toPath(), archive.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            if (temp.exists()) temp.delete()
+        }
+    }
+}
+project(':unityLibrary') {
+    tasks.configureEach { task ->
+        if (task.name == 'preBuild' || task.name ==~ /merge\w+Assets/) {
+            task.dependsOn(restoreFlightAssets)
+        }
+    }
+}
