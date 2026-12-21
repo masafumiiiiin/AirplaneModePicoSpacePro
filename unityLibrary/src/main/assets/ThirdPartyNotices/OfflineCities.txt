@@ -1,0 +1,5 @@
+Offline city geometry
+
+OSM building data: OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright/en . Derived extrusion meshes; height defaults, clipping and material changes documented. Source extracts, hashes and conversion tooling retained in SourceAssets/CityLibrary and Tools/CityLibrary.
+
+PLATEAU HND: MLIT Project PLATEAU / Ota City data; PDL1.0 as recorded in source metadata. Edited and baked to Unity meshes/materials/textures. Original dataset/layer URLs and license records retained in SourceAssets/CityLibrary/Packages/HND/manifest.json and source dataset manifests. https://www.mlit.go.jp/plateau/ . This is a bounded extracted sample, not all Japan or a guarantee of full airport coverage.
