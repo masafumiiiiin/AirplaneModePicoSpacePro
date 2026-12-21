@@ -1,0 +1,5 @@
+NRT appearance sample
+Ground: Geospatial Information Authority of Japan (GSI), seamless aerial photo tiles, edited/local flat placement. https://maps.gsi.go.jp/development/ichiran.html . https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html . Ground imagery is from GSI, not OpenStreetMap.
+Facade maps: Poly Haven, Brick Wall 001, CC0. https://polyhaven.com/a/brick_wall_001 . https://polyhaven.com/license . Download metadata and originals retained in SourceAssets/CityLibrary/AppearanceSample/NRT.
+Window patterns are procedural artistic infill, not surveyed facade photographs. No DEM in this test.
+Snow effect: original project shader using Unity Particle System Stretched Billboard, not imported third-party snow code.
