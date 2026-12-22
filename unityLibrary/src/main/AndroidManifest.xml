@@ -23,9 +23,9 @@
       <meta-data android:name="pxr.spatial.MetaDataStart" android:value="0" />
       <meta-data android:name="pico.spatial.windowcontainer.id" android:value="0" />
       <meta-data android:name="pico.spatial.windowcontainer.style" android:value="2" />
-      <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="2210x2470x1000" />
-      <meta-data android:name="pico.spatial.windowcontainer.minsize" android:value="552x617x250" />
-      <meta-data android:name="pico.spatial.windowcontainer.maxsize" android:value="2210x2470x1000" />
+      <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="2873x3211x1300" />
+      <meta-data android:name="pico.spatial.windowcontainer.minsize" android:value="718x802x325" />
+      <meta-data android:name="pico.spatial.windowcontainer.maxsize" android:value="2873x3211x1300" />
       <meta-data android:name="pico.spatial.windowcontainer.resizerestriction" android:value="1" />
       <meta-data android:name="pxr.spatial.MetaDataEnd" android:value="0" />
       <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
